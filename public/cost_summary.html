@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成本汇总</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-kanban-fill me-2"></i>项目管理平台</a>
+    </div>
+  </nav>
+
+  <div class="app-shell container-fluid">
+    <aside class="left-tab-nav">
+      <div class="left-tab-title">导航</div>
+      <a class="left-tab-link" href="index.html">项目基础信息</a>
+      <div class="left-tab-accordion" data-nav-accordion>
+        <div class="left-tab-parent-row">
+          <a class="left-tab-link" href="quality_summary.html" data-nav-parent-link>质量汇总</a>
+          <button class="left-tab-toggle" type="button" aria-label="展开质量汇总" aria-expanded="false" data-nav-toggle>
+            <span class="left-tab-toggle-icon"></span>
+          </button>
+        </div>
+        <div class="left-tab-group" data-nav-panel>
+          <a class="left-tab-sublink" href="qa_check_summary.html">QA检查报告</a>
+          <a class="left-tab-sublink" href="metric_report_summary.html">度量报告</a>
+        </div>
+      </div>
+      <div class="left-tab-accordion expanded" data-nav-accordion>
+        <div class="left-tab-parent-row">
+          <a class="left-tab-link active" href="cost_summary.html" data-nav-parent-link>成本汇总</a>
+          <button class="left-tab-toggle" type="button" aria-label="展开成本汇总" aria-expanded="true" data-nav-toggle>
+            <span class="left-tab-toggle-icon"></span>
+          </button>
+        </div>
+        <div class="left-tab-group" data-nav-panel>
+          <a class="left-tab-sublink" href="external_cost_summary.html">对外成本汇总</a>
+          <a class="left-tab-sublink" href="internal_cost_baseline_summary.html">对内成本基线汇总</a>
+        </div>
+      </div>
+      <a class="left-tab-link" href="progress_summary.html">进度汇总</a>
+      <a class="left-tab-link" href="health_dashboard.html">项目健康看板</a>
+    </aside>
+
+    <main class="app-main">
+      <div class="container-fluid mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4><i class="bi bi-currency-exchange me-2"></i>成本汇总</h4>
+        </div>
+        <div class="alert alert-secondary mb-0">该页面内容已暂时移除，后续按需恢复。</div>
+      </div>
+    </main>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

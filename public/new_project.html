@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新建项目</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4><i class="bi bi-plus-lg me-2"></i> 新建项目</h4>
+      <div>
+        <a class="btn btn-secondary" href="/">返回</a>
+      </div>
+    </div>
+
+    <form id="projectForm">
+      <div class="container-fluid">
+        <div class="row g-2">
+          <!-- 同 index.html 中的表单字段（简略同 ID 对应） -->
+          <div class="col-md-3">
+            <label class="form-label">项目序号</label>
+            <input type="text" class="form-control" id="projectSeq" placeholder="系统自动生成，如 2026-0001" readonly style="background-color: #fff;">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">合同号</label>
+            <input type="text" class="form-control" id="contractNo">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">项目名称 *</label>
+            <input type="text" class="form-control" id="projectName" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">合同名称</label>
+            <input type="text" class="form-control" id="contractName">
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">项目状态</label>
+            <select class="form-select" id="projectStatus">
+              <option value="执行中">执行中</option>
+              <option value="质保期">质保期</option>
+              <option value="有偿维护期">有偿维护期</option>
+              <option value="已过有偿维护期">已过有偿维护期</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">项目成本号</label>
+            <input type="text" class="form-control" id="projectCostNo">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">区域中心市场经理</label>
+            <input type="text" class="form-control" id="regionalMarketManager">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">交付中心售前支持</label>
+            <input type="text" class="form-control" id="preSalesSupport">
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">区域中心项目经理</label>
+            <input type="text" class="form-control" id="regionalPM">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">交付中心项目经理</label>
+            <input type="text" class="form-control" id="deliveryPM">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">技术经理</label>
+            <input type="text" class="form-control" id="techManager">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">项目类型</label>
+            <input type="text" class="form-control" id="projectType">
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">合同总金额</label>
+            <input type="number" step="0.01" class="form-control" id="contractTotalAmount">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">系统集成部分合同金额</label>
+            <input type="number" step="0.01" class="form-control" id="systemIntegrationAmount">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">跟中心确认的分摊成本</label>
+            <input type="number" step="0.01" class="form-control" id="agreedSharedCost">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">项目预估工时（人月）</label>
+            <input type="number" step="0.1" class="form-control" id="estimatedManMonths">
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">归属区域中心</label>
+            <input type="text" class="form-control" id="affiliatedRegion">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">国家</label>
+            <input type="text" class="form-control" id="country">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">合同产品型号</label>
+            <input type="text" class="form-control" id="contractProductModel">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">所属产品线</label>
+            <input type="text" class="form-control" id="productLine">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">购买方</label>
+            <input type="text" class="form-control" id="buyer">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">最终用户</label>
+            <input type="text" class="form-control" id="endUser">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">行业（海关，安全）</label>
+            <input type="text" class="form-control" id="industry">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">销售方式</label>
+            <input type="text" class="form-control" id="salesMethod">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">合同签订日期</label>
+            <input type="date" class="form-control" id="contractSignDate">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">项目交付时间</label>
+            <input type="date" class="form-control" id="deliveryDate">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">移交售后时间</label>
+            <input type="date" class="form-control" id="handoverAfterSaleDate">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">售后接口人</label>
+            <input type="text" class="form-control" id="aftersaleContact">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">质保开始时间</label>
+            <input type="date" class="form-control" id="warrantyStartDate">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">质保截止时间</label>
+            <input type="date" class="form-control" id="warrantyEndDate">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">质保期（天）</label>
+            <input type="number" class="form-control" id="warrantyPeriod">
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">有偿维护开始时间</label>
+            <input type="date" class="form-control" id="paidMaintenanceStart">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">有偿维护截止时间</label>
+            <input type="date" class="form-control" id="paidMaintenanceEnd">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">有偿维护期（天）</label>
+            <input type="number" class="form-control" id="paidMaintenancePeriod">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">有偿维护期金额</label>
+            <input type="number" step="0.01" class="form-control" id="paidMaintenanceAmount">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">项目简介（含项目范围）</label>
+            <textarea class="form-control" id="projectSummary" rows="3"></textarea>
+          </div>
+
+          <div class="col-6">
+            <label class="form-label">关联大设备名称及数量</label>
+            <input type="text" class="form-control" id="relatedEquipment">
+          </div>
+          <div class="col-6">
+            <label class="form-label">安装地址</label>
+            <input type="text" class="form-control" id="installAddress">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">升级关联说明</label>
+            <textarea class="form-control" id="upgradeNotes" rows="2"></textarea>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">备注</label>
+            <textarea class="form-control" id="remarks" rows="2"></textarea>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">SVN地址-绿区</label>
+            <input type="text" class="form-control" id="svnGreen">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">SVN地址-红区</label>
+            <input type="text" class="form-control" id="svnRed">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Nas路径（现场版本发布）</label>
+            <input type="text" class="form-control" id="nasPath">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">JIRA项目名称</label>
+            <input type="text" class="form-control" id="jiraProjectName">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">工时项目名称</label>
+            <input type="text" class="form-control" id="manhourProjectName">
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 d-flex justify-content-end">
+        <button type="button" id="cancelBtn" class="btn btn-secondary me-2">取消</button>
+        <button type="submit" class="btn btn-primary">创建</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const getVal = id => document.getElementById(id) ? document.getElementById(id).value.trim() : '';
+
+    async function refreshProjectSeq() {
+      const projectSeqInput = document.getElementById('projectSeq');
+      if (!projectSeqInput) return;
+
+      projectSeqInput.value = '生成中...';
+      try {
+        const res = await fetch('/api/projects/next-seq');
+        if (!res.ok) throw new Error('获取项目序号失败');
+        const data = await res.json();
+        projectSeqInput.value = data.projectSeq || '';
+      } catch (err) {
+        console.error(err);
+        projectSeqInput.value = '';
+        projectSeqInput.placeholder = '项目序号获取失败，提交时由系统生成';
+      }
+    }
+
+    document.getElementById('cancelBtn').addEventListener('click', () => {
+      window.location.href = '/';
+    });
+
+    document.getElementById('projectForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        projectSeq: getVal('projectSeq'),
+        contractNo: getVal('contractNo'),
+        name: getVal('projectName'),
+        contractName: getVal('contractName'),
+        status: getVal('projectStatus'),
+        projectCostNo: getVal('projectCostNo'),
+        regionalMarketManager: getVal('regionalMarketManager'),
+        preSalesSupport: getVal('preSalesSupport'),
+        regionalPM: getVal('regionalPM'),
+        deliveryPM: getVal('deliveryPM'),
+        techManager: getVal('techManager'),
+        projectType: getVal('projectType'),
+        contractTotalAmount: getVal('contractTotalAmount'),
+        systemIntegrationAmount: getVal('systemIntegrationAmount'),
+        agreedSharedCost: getVal('agreedSharedCost'),
+        estimatedManMonths: getVal('estimatedManMonths'),
+        affiliatedRegion: getVal('affiliatedRegion'),
+        country: getVal('country'),
+        contractProductModel: getVal('contractProductModel'),
+        productLine: getVal('productLine'),
+        buyer: getVal('buyer'),
+        endUser: getVal('endUser'),
+        industry: getVal('industry'),
+        salesMethod: getVal('salesMethod'),
+        contractSignDate: getVal('contractSignDate'),
+        deliveryDate: getVal('deliveryDate'),
+        handoverAfterSaleDate: getVal('handoverAfterSaleDate'),
+        aftersaleContact: getVal('aftersaleContact'),
+        warrantyStartDate: getVal('warrantyStartDate'),
+        warrantyEndDate: getVal('warrantyEndDate'),
+        warrantyPeriod: getVal('warrantyPeriod'),
+        paidMaintenanceStart: getVal('paidMaintenanceStart'),
+        paidMaintenanceEnd: getVal('paidMaintenanceEnd'),
+        paidMaintenancePeriod: getVal('paidMaintenancePeriod'),
+        paidMaintenanceAmount: getVal('paidMaintenanceAmount'),
+        projectSummary: getVal('projectSummary'),
+        relatedEquipment: getVal('relatedEquipment'),
+        installAddress: getVal('installAddress'),
+        upgradeNotes: getVal('upgradeNotes'),
+        remarks: getVal('remarks'),
+        svnGreen: getVal('svnGreen'),
+        svnRed: getVal('svnRed'),
+        nasPath: getVal('nasPath'),
+        jiraProjectName: getVal('jiraProjectName'),
+        manhourProjectName: getVal('manhourProjectName')
+      };
+
+      if (!data.name) {
+        alert('请输入项目名称');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/projects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          const created = await res.json();
+          if (created && created.id) {
+            const key = 'recentTopProjectIds';
+            const current = (() => {
+              try {
+                const ids = JSON.parse(localStorage.getItem(key) || '[]');
+                return Array.isArray(ids) ? ids.map(v => Number(v)).filter(v => Number.isFinite(v) && v > 0) : [];
+              } catch (_) {
+                return [];
+              }
+            })();
+            const next = [Number(created.id), ...current.filter(v => v !== Number(created.id))].slice(0, 30);
+            localStorage.setItem(key, JSON.stringify(next));
+          }
+          alert('创建成功');
+          window.location.href = '/';
+        } else {
+          const txt = await res.text();
+          alert('创建失败: ' + txt);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('请求失败');
+      }
+    });
+
+    refreshProjectSeq();
+  </script>
+</body>
+</html>

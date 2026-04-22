@@ -1,0 +1,18 @@
+﻿{
+    "projectsBeforeCount":  200,
+    "nextSeqSample":  "2026--13",
+    "createdId":  201,
+    "createdSeq":  "2026--13",
+    "detailName":  "回归测试项目-API联调",
+    "qualityReportFoundAfterCreate":  false,
+    "qualityMetricFoundAfterCreate":  false,
+    "updatedName":  "回归测试项目-更新后",
+    "updatedStatus":  "暂停",
+    "qualityReportFoundAfterUpdate":  false,
+    "qualityMetricFoundAfterUpdate":  false,
+    "deleteMessage":  "项目已删除",
+    "detailAfterDelete":  "404-as-expected",
+    "qualityReportFoundAfterDelete":  false,
+    "qualityMetricFoundAfterDelete":  false,
+    "projectsAfterCount":  200
+}

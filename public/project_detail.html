@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>项目详情</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">项目管理平台</a>
+      <button class="btn btn-light btn-sm" onclick="window.location.href='/'">返回列表</button>
+    </div>
+  </nav>
+
+  <div class="container-fluid mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 id="detailTitle" class="mb-0">项目详情</h4>
+      <span id="detailSeq" class="badge bg-secondary"></span>
+    </div>
+
+    <ul class="nav nav-tabs" id="detailTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-basic" type="button" role="tab">项目信息</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-progress" type="button" role="tab">项目进度</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-quality" type="button" role="tab">项目质量</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-cost" type="button" role="tab">项目成本</button>
+      </li>
+    </ul>
+
+    <div class="tab-content border border-top-0 p-3 bg-white">
+      <div class="tab-pane fade show active" id="tab-basic" role="tabpanel">
+        <div class="table-responsive detail-basic-table-wrap">
+          <table class="table table-sm table-bordered align-middle mb-0">
+            <thead class="table-light">
+              <tr><th style="width:30%">字段</th><th>值</th></tr>
+            </thead>
+            <tbody id="basicFieldsBody"></tbody>
+          </table>
+        </div>
+        <div class="mt-2">
+          <button id="saveBasicBtn" class="btn btn-primary btn-sm">保存项目信息</button>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-progress" role="tabpanel">
+        <label class="form-label">项目进度说明</label>
+        <textarea id="progressInput" class="form-control" rows="10" placeholder="填写项目进度..."></textarea>
+        <div class="mt-2">
+          <button id="saveProgressBtn" class="btn btn-primary btn-sm">保存项目进度</button>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-quality" role="tabpanel">
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <h6 class="mb-2">度量报告</h6>
+            <div class="table-responsive detail-quality-table-wrap">
+              <table class="table table-sm table-bordered align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width:28%">字段</th>
+                    <th style="width:22%">说明</th>
+                    <th style="width:20%">目标值</th>
+                    <th>值</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>工作量偏差率</td><td>实际工作量与计划工作量偏差/计划工作量（过程评审、实际工时、计划工时等）</td><td>（∞，30%]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>过程符合度</td><td>QA检查单、项目执行过程符合度、检查项完成率、检查项说明填写率</td><td>&gt;85%</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>需求评审缺陷密度</td><td>需求规格说明书评审发现的缺陷数/需求规格说明书页数</td><td>[0.07,0.29]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>设计评审缺陷密度</td><td>设计文档（总体设计、概要设计、数据库设计、接口设计等）评审发现的缺陷数/设计文档页数</td><td>[0.04,0.24]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>用例评审缺陷密度</td><td>用例评审发现的缺陷数/用例数</td><td>[0.02,0.032]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>概要设计密度</td><td>概要设计密度=概要设计评审页数/项目新功能规模</td><td>[0.1,2.0]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>单位功能点概要设计速度</td><td>单位功能点概要设计速度=概要设计编制总用时/项目新功能点数/项目新功能规模</td><td>[0.04,0.33]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>概要设计缺陷密度</td><td>概要设计缺陷密度=概要设计文档评审缺陷数/评审设计文档页数</td><td>[0.03,0.43]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>概要设计评审速度</td><td>概要设计评审速度=概要设计更新页数/评审小时数</td><td>[3,30]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>安全可信代码扫描</td><td>项目需完成安全代码扫描</td><td>高危漏洞=0</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>SonarQube源代码漏洞</td><td>项目需完成SonarQube代码扫描</td><td>严重漏洞=0</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>源鉴SCA扫描</td><td>项目需完成源鉴SCA扫描</td><td>严重漏洞=0</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>后端核心代码评审</td><td>组织正式会议评审后端核心代码次数</td><td>-</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>Web前端代码评审</td><td>组织正式会议评审Web前端代码次数</td><td>-</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>后端代码注释率</td><td>后端代码注释情况</td><td>大于等于45%</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>Web前端代码注释率</td><td>Web前端代码注释情况</td><td>大于等于30%</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>缺陷迁移率</td><td>缺陷迁移率=重新打开缺陷数/缺陷总数</td><td>小于2%</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>设计文件评审率</td><td>研发输出的设计类文档，需全部评审</td><td>评审率100%</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>bug解决率</td><td>已解决bug情况分析 bug解决率=当前bug数/当前bug总数</td><td>最后一次全量测试大于等于95%</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>测试用例密度</td><td>测试用例总数/项目总规模</td><td>[0.85,4.70]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>测试缺陷密度</td><td>测试缺陷数/项目总规模</td><td>[0.05,1.68]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>测试用例执行率</td><td>完成第一次全量测试时，测试用例执行率=已执行用例数/用例总数，需达到95%</td><td>大于等于95%</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>现场缺陷逃逸率</td><td>逃逸到现场的缺陷数/现场测试缺陷总数</td><td>[0,15%]</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h6 class="mb-2">质量检查报告</h6>
+            <div class="table-responsive detail-quality-table-wrap">
+              <table class="table table-sm table-bordered align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width:52%">质量检查项</th>
+                    <th>值</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>项目交底技术部件、售前预算</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>项目启动/开工会及PPT材料</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>采购BOM（评审部件、测试）</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>[对外]支出审核及定制攻关会签表</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>[对内]工时预算</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>软件进度计划及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>软件进度更新、评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>软件需求规格说明书及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>需求变更记录、jira</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>总体设计说明书及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>概要设计说明书及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>数据库设计说明书及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>接口设计说明书及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>项目功能点估算</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>代码评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>奇安信安全测检盒</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>SonarQube源代码检查</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>源鉴SCA扫描检查</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>部署指南</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>测试方案及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>每个版本的测试报告</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>JIRA-系统集成清单（包含版本号）</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>测试总结报告及导入</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>国际化词条校验及导入</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>需求验证、输出检查单及问题记录</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>项目公演</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>部署手册及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>用户手册及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>维护手册及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>培训PPT及评审</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>模拟生产环境搭建及验证</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>电气设计(原理/3D图及BOM)</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>机械设计(原理/3D图及BOM)</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>手册(安装/维护指导书/操作/维护)</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>厂检站（方案/报告）</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>安调周/月报</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>安调信息收集</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>（客户验收报告）</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>申请及审批单</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>过程符合度</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                  <tr><td>备注</td><td><input type="text" class="form-control form-control-sm" value=""></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-2 d-flex justify-content-start">
+              <button class="btn btn-primary btn-sm" type="button" data-action="save-quality-check">保存质量检查报告</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-2 d-flex justify-content-start">
+          <button id="saveQualityBtn" class="btn btn-primary btn-sm" data-action="save-quality">保存项目质量</button>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-cost" role="tabpanel">
+        <div class="mb-3 cost-section cost-section-presales">
+          <label class="form-label cost-section-title">售前成本</label>
+          <div class="small text-muted">售前Excel上传入口已调整到下方“对内成本基线”区域。</div>
+        </div>
+        <div class="mb-3 cost-section cost-section-external">
+          <label class="form-label cost-section-title">对外成本</label>
+          <div class="input-group input-group-sm mb-2">
+            <input id="externalExcelFileInput" type="file" class="form-control" accept=".xlsx,.xls,.xlsm,.xlsb">
+            <button id="uploadExternalExcelBtn" class="btn btn-outline-primary" type="button">上传Excel</button>
+          </div>
+          <div id="externalExcelMeta" class="small text-muted mb-2"></div>
+          <div id="externalExcelPreview" class="table-responsive mt-2"></div>
+          <div id="externalBreakdownTableWrap" class="table-responsive mt-2" style="max-height:320px;overflow-y:auto;overflow-x:auto;">
+            <table class="table table-sm table-bordered align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>物料成本（元）</th>
+                  <th>间接费用（元）</th>
+                  <th>直接费用（元）</th>
+                  <th>总计（元）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input id="externalSummaryMaterialInput" type="text" class="form-control form-control-sm" placeholder="请输入数值"></td>
+                  <td><input id="externalSummaryIndirectInput" type="text" class="form-control form-control-sm" placeholder="请输入数值"></td>
+                  <td><input id="externalSummaryDirectInput" type="text" class="form-control form-control-sm" placeholder="请输入数值"></td>
+                  <td><input id="externalSummaryTotalInput" type="text" class="form-control form-control-sm" placeholder="自动汇总" readonly></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="row g-2 mt-2">
+            <div class="col-md-4">
+              <label class="form-label mb-1">是否提供</label>
+              <input id="externalCostProvidedInput" type="text" class="form-control form-control-sm" readonly>
+            </div>
+          </div>
+          <div id="externalBreakdownDetailTableWrap" class="table-responsive mt-2" style="overflow-x:auto;">
+            <table class="table table-sm align-middle mb-0 external-breakdown-table" style="width:100%;table-layout:fixed;">
+              <colgroup>
+                <col style="width:12.5%;">
+                <col style="width:12.5%;">
+                <col style="width:12.5%;">
+                <col style="width:12.5%;">
+                <col style="width:12.5%;">
+                <col style="width:12.5%;">
+                <col style="width:12.5%;">
+                <col style="width:12.5%;">
+              </colgroup>
+              <thead class="table-light">
+                <tr>
+                  <th>截止时间</th>
+                  <th>物料成本</th>
+                  <th>间接费</th>
+                  <th>结转直接费</th>
+                  <th>预付款</th>
+                  <th>预付款备注</th>
+                  <th>总计</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="externalBreakdownBody"></tbody>
+              <tfoot>
+                <tr class="table-light">
+                  <th style="vertical-align: middle;">合计</th>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownSumMaterialInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownSumIndirectInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownSumCarryoverInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownSumAdvanceInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" value="-" readonly></td>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownSumTotalInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" value="-" readonly></td>
+                </tr>
+                <tr class="table-light">
+                  <th style="vertical-align: middle;">剩余</th>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownRemainMaterialInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownRemainIndirectInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownRemainCarryoverInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownRemainAdvanceInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" value="-" readonly></td>
+                  <td style="vertical-align: middle;"><input id="externalBreakdownRemainTotalInput" type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" readonly></td>
+                  <td style="vertical-align: middle;"><input type="text" class="form-control form-control-sm" style="height:32px;padding:0.25rem 0.5rem;display:block;width:100%;" value="-" readonly></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="mt-2">
+            <button id="addExternalBreakdownRowBtn" type="button" class="btn btn-outline-secondary btn-sm">增加行</button>
+          </div>
+        </div>
+        <div class="mb-3 cost-section cost-section-internal">
+          <label class="form-label cost-section-title">对内成本基线</label>
+          <div class="input-group input-group-sm mb-2">
+            <input id="preSalesExcelFileInput" type="file" class="form-control" accept=".xlsx,.xls,.xlsm,.xlsb">
+            <button id="uploadPreSalesExcelBtn" class="btn btn-outline-primary" type="button">上传Excel</button>
+            <button id="reparsePreSalesExcelBtn" class="btn btn-outline-secondary" type="button">重解析已上传Excel</button>
+          </div>
+          <div id="preSalesExcelMeta" class="small text-muted mb-2"></div>
+          <div id="preSalesExcelPreview" class="table-responsive mt-2"></div>
+          <textarea id="internalCostBaselineInput" class="form-control d-none" rows="3" placeholder="填写对内成本基线..."></textarea>
+                <div class="table-responsive mt-2" style="max-height:320px;overflow-y:auto;overflow-x:auto;">
+                  <table class="table table-sm table-bordered align-middle mb-0" style="max-width:700px;">
+                    <thead class="table-light">
+                      <tr>
+                        <th>预估需求研发测试工作量(人天)</th>
+                        <th>预估项目管理与实施工作量(人天)</th>
+                        <th>预估总工作量(人天)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input id="workloadDevTestInput" type="number" class="form-control form-control-sm" min="0" step="0.1" value=""></td>
+                        <td><input id="workloadMgmtImplInput" type="number" class="form-control form-control-sm" min="0" step="0.1" value=""></td>
+                        <td><input id="workloadTotalInput" type="number" class="form-control form-control-sm" readonly></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div id="actualWorkloadTableWrap" class="table-responsive mt-2" style="max-height:320px;overflow-y:auto;overflow-x:auto;">
+                  <table class="table table-sm table-bordered align-middle mb-0" style="width:100%;max-width:800px;">
+                    <thead class="table-light">
+                      <tr>
+                        <th style="width:20%;">截止时间</th>
+                        <th style="width:20%;">实际需求研发测试工作量（人天）</th>
+                        <th style="width:20%;">实际项目管理与实施工作量（人天）</th>
+                        <th style="width:20%;">实际总工作量（人天）</th>
+                        <th style="width:20%;">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="actualWorkloadBody"></tbody>
+                  </table>
+                </div>
+                <table class="table table-sm table-bordered align-middle mb-0 mt-0" style="max-width:800px;">
+                  <tfoot>
+                    <tr class="table-light">
+                      <th style="width:20%;">合计</th>
+                      <td style="width:20%;"><input id="actualWorkloadDevTestSum" type="number" class="form-control form-control-sm" readonly></td>
+                      <td style="width:20%;"><input id="actualWorkloadMgmtImplSum" type="number" class="form-control form-control-sm" readonly></td>
+                      <td style="width:20%;"><input id="actualWorkloadTotalSum" type="number" class="form-control form-control-sm" readonly></td>
+                      <td style="width:20%;"></td>
+                    </tr>
+                    <tr class="table-light">
+                      <th style="width:20%;">工作量偏差率</th>
+                      <td style="width:20%;"><input id="workloadDevTestDiffRate" type="text" class="form-control form-control-sm" readonly></td>
+                      <td style="width:20%;"><input id="workloadMgmtImplDiffRate" type="text" class="form-control form-control-sm" readonly></td>
+                      <td style="width:20%;"><input id="workloadTotalDiffRate" type="text" class="form-control form-control-sm" readonly></td>
+                      <td style="width:20%;"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+                <div class="mt-2">
+                  <button id="addActualWorkloadRowBtn" type="button" class="btn btn-outline-secondary btn-sm">增加行</button>
+                </div>
+        </div>
+        <div class="mt-2">
+          <button id="saveCostBtn" class="btn btn-primary btn-sm">保存项目成本</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="project_detail.js?v=20260416-1"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>质量汇总</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css?v=20260416-2">
+</head>
+<body data-summary-page="quality">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-kanban-fill me-2"></i>项目管理平台</a>
+    </div>
+  </nav>
+
+  <div class="app-shell container-fluid">
+    <aside class="left-tab-nav">
+      <div class="left-tab-title">导航</div>
+      <a class="left-tab-link" href="index.html">项目基础信息</a>
+      <div class="left-tab-accordion expanded" data-nav-accordion>
+        <div class="left-tab-parent-row">
+          <a class="left-tab-link active" href="quality_summary.html" data-nav-parent-link>质量汇总</a>
+          <button class="left-tab-toggle" type="button" aria-label="展开质量汇总" aria-expanded="true" data-nav-toggle>
+            <span class="left-tab-toggle-icon"></span>
+          </button>
+        </div>
+        <div class="left-tab-group" data-nav-panel>
+          <a class="left-tab-sublink" href="qa_check_summary.html">QA检查报告</a>
+          <a class="left-tab-sublink" href="metric_report_summary.html">度量报告</a>
+        </div>
+      </div>
+      <div class="left-tab-accordion" data-nav-accordion>
+        <div class="left-tab-parent-row">
+          <a class="left-tab-link" href="cost_summary.html" data-nav-parent-link>成本汇总</a>
+          <button class="left-tab-toggle" type="button" aria-label="展开成本汇总" aria-expanded="false" data-nav-toggle>
+            <span class="left-tab-toggle-icon"></span>
+          </button>
+        </div>
+        <div class="left-tab-group" data-nav-panel>
+          <a class="left-tab-sublink" href="external_cost_summary.html">对外成本汇总</a>
+          <a class="left-tab-sublink" href="internal_cost_baseline_summary.html">对内成本基线汇总</a>
+        </div>
+      </div>
+      <a class="left-tab-link" href="progress_summary.html">进度汇总</a>
+      <a class="left-tab-link" href="health_dashboard.html">项目健康看板</a>
+    </aside>
+
+    <main class="app-main">
+      <div class="container-fluid mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4><i class="bi bi-clipboard2-check me-2"></i>质量汇总</h4>
+          <div class="d-flex align-items-center gap-2">
+            <label for="qaFilterSelect" class="form-label mb-0 small text-muted">QA筛选</label>
+            <select id="qaFilterSelect" class="form-select form-select-sm" style="width: 140px;">
+              <option value="">全部</option>
+              <option value="杜娜">杜娜</option>
+              <option value="单晴">单晴</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 border-primary-subtle">
+              <div class="card-body">
+                <div class="text-muted small mb-1">QA检查记录</div>
+                <div class="fs-4 fw-bold" id="qaTotalCount">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 border-success-subtle">
+              <div class="card-body">
+                <div class="text-muted small mb-1">QA统计标记(Y)</div>
+                <div class="fs-4 fw-bold text-success" id="qaStatYCount">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 border-info-subtle">
+              <div class="card-body">
+                <div class="text-muted small mb-1">度量报告记录</div>
+                <div class="fs-4 fw-bold text-info" id="metricTotalCount">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="card h-100 border-warning-subtle">
+              <div class="card-body">
+                <div class="text-muted small mb-1">度量统计标记(Y)</div>
+                <div class="fs-4 fw-bold text-warning" id="metricStatYCount">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <span>QA检查报告（最近10条）</span>
+                <a href="qa_check_summary.html" class="btn btn-sm btn-outline-primary">查看全部</a>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive detail-quality-table-wrap" id="qaPreviewWrap"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <span>度量报告（最近10条）</span>
+                <a href="metric_report_summary.html" class="btn btn-sm btn-outline-primary">查看全部</a>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive detail-quality-table-wrap" id="metricPreviewWrap"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="nav.js"></script>
+  <script src="quality_subpages.js?v=20260416-13"></script>
+</body>
+</html>
